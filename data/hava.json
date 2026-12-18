@@ -1,0 +1,1023 @@
+{
+  "Taşlıyamaç": {
+    "00:00": {
+      "kar_cm": 41,
+      "ruzgar_kmh": 53,
+      "sicaklik_c": -10
+    },
+    "01:00": {
+      "kar_cm": 41,
+      "ruzgar_kmh": 53,
+      "sicaklik_c": -10
+    },
+    "02:00": {
+      "kar_cm": 55,
+      "ruzgar_kmh": 65,
+      "sicaklik_c": -12
+    },
+    "03:00": {
+      "kar_cm": 41,
+      "ruzgar_kmh": 53,
+      "sicaklik_c": -10
+    },
+    "04:00": {
+      "kar_cm": 41,
+      "ruzgar_kmh": 53,
+      "sicaklik_c": -10
+    },
+    "05:00": {
+      "kar_cm": 41,
+      "ruzgar_kmh": 53,
+      "sicaklik_c": -10
+    },
+    "06:00": {
+      "kar_cm": 35,
+      "ruzgar_kmh": 45,
+      "sicaklik_c": -8
+    },
+    "07:00": {
+      "kar_cm": 35,
+      "ruzgar_kmh": 45,
+      "sicaklik_c": -8
+    },
+    "08:00": {
+      "kar_cm": 35,
+      "ruzgar_kmh": 45,
+      "sicaklik_c": -8
+    },
+    "09:00": {
+      "kar_cm": 35,
+      "ruzgar_kmh": 45,
+      "sicaklik_c": -8
+    },
+    "10:00": {
+      "kar_cm": 35,
+      "ruzgar_kmh": 45,
+      "sicaklik_c": -8
+    },
+    "11:00": {
+      "kar_cm": 29,
+      "ruzgar_kmh": 37,
+      "sicaklik_c": -6
+    },
+    "12:00": {
+      "kar_cm": 29,
+      "ruzgar_kmh": 37,
+      "sicaklik_c": -6
+    },
+    "13:00": {
+      "kar_cm": 29,
+      "ruzgar_kmh": 37,
+      "sicaklik_c": -6
+    },
+    "14:00": {
+      "kar_cm": 29,
+      "ruzgar_kmh": 37,
+      "sicaklik_c": -6
+    },
+    "15:00": {
+      "kar_cm": 29,
+      "ruzgar_kmh": 37,
+      "sicaklik_c": -6
+    },
+    "16:00": {
+      "kar_cm": 29,
+      "ruzgar_kmh": 37,
+      "sicaklik_c": -6
+    },
+    "17:00": {
+      "kar_cm": 35,
+      "ruzgar_kmh": 45,
+      "sicaklik_c": -8
+    },
+    "18:00": {
+      "kar_cm": 35,
+      "ruzgar_kmh": 45,
+      "sicaklik_c": -8
+    },
+    "19:00": {
+      "kar_cm": 35,
+      "ruzgar_kmh": 45,
+      "sicaklik_c": -8
+    },
+    "20:00": {
+      "kar_cm": 35,
+      "ruzgar_kmh": 45,
+      "sicaklik_c": -8
+    },
+    "21:00": {
+      "kar_cm": 41,
+      "ruzgar_kmh": 53,
+      "sicaklik_c": -10
+    },
+    "22:00": {
+      "kar_cm": 41,
+      "ruzgar_kmh": 53,
+      "sicaklik_c": -10
+    },
+    "23:00": {
+      "kar_cm": 41,
+      "ruzgar_kmh": 53,
+      "sicaklik_c": -10
+    },
+    "default": {
+      "kar_cm": 35,
+      "ruzgar_kmh": 45,
+      "sicaklik_c": -8
+    }
+  },
+  "Merkez": {
+    "00:00": {
+      "kar_cm": 21,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -7
+    },
+    "01:00": {
+      "kar_cm": 21,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -7
+    },
+    "02:00": {
+      "kar_cm": 21,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -7
+    },
+    "03:00": {
+      "kar_cm": 21,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -7
+    },
+    "04:00": {
+      "kar_cm": 21,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -7
+    },
+    "05:00": {
+      "kar_cm": 21,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -7
+    },
+    "06:00": {
+      "kar_cm": 15,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -5
+    },
+    "07:00": {
+      "kar_cm": 15,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -5
+    },
+    "08:00": {
+      "kar_cm": 15,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -5
+    },
+    "09:00": {
+      "kar_cm": 15,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -5
+    },
+    "10:00": {
+      "kar_cm": 15,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -5
+    },
+    "11:00": {
+      "kar_cm": 9,
+      "ruzgar_kmh": 17,
+      "sicaklik_c": -3
+    },
+    "12:00": {
+      "kar_cm": 9,
+      "ruzgar_kmh": 17,
+      "sicaklik_c": -3
+    },
+    "13:00": {
+      "kar_cm": 9,
+      "ruzgar_kmh": 17,
+      "sicaklik_c": -3
+    },
+    "14:00": {
+      "kar_cm": 9,
+      "ruzgar_kmh": 17,
+      "sicaklik_c": -3
+    },
+    "15:00": {
+      "kar_cm": 9,
+      "ruzgar_kmh": 17,
+      "sicaklik_c": -3
+    },
+    "16:00": {
+      "kar_cm": 9,
+      "ruzgar_kmh": 17,
+      "sicaklik_c": -3
+    },
+    "17:00": {
+      "kar_cm": 15,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -5
+    },
+    "18:00": {
+      "kar_cm": 15,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -5
+    },
+    "19:00": {
+      "kar_cm": 15,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -5
+    },
+    "20:00": {
+      "kar_cm": 15,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -5
+    },
+    "21:00": {
+      "kar_cm": 21,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -7
+    },
+    "22:00": {
+      "kar_cm": 21,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -7
+    },
+    "23:00": {
+      "kar_cm": 21,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -7
+    },
+    "default": {
+      "kar_cm": 15,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -5
+    }
+  },
+  "Tatvan": {
+    "00:00": {
+      "kar_cm": 31,
+      "ruzgar_kmh": 50,
+      "sicaklik_c": -9
+    },
+    "01:00": {
+      "kar_cm": 31,
+      "ruzgar_kmh": 50,
+      "sicaklik_c": -9
+    },
+    "02:00": {
+      "kar_cm": 25,
+      "ruzgar_kmh": 40,
+      "sicaklik_c": -8
+    },
+    "03:00": {
+      "kar_cm": 31,
+      "ruzgar_kmh": 50,
+      "sicaklik_c": -9
+    },
+    "04:00": {
+      "kar_cm": 31,
+      "ruzgar_kmh": 50,
+      "sicaklik_c": -9
+    },
+    "05:00": {
+      "kar_cm": 31,
+      "ruzgar_kmh": 50,
+      "sicaklik_c": -9
+    },
+    "06:00": {
+      "kar_cm": 25,
+      "ruzgar_kmh": 42,
+      "sicaklik_c": -7
+    },
+    "07:00": {
+      "kar_cm": 25,
+      "ruzgar_kmh": 42,
+      "sicaklik_c": -7
+    },
+    "08:00": {
+      "kar_cm": 25,
+      "ruzgar_kmh": 42,
+      "sicaklik_c": -7
+    },
+    "09:00": {
+      "kar_cm": 25,
+      "ruzgar_kmh": 42,
+      "sicaklik_c": -7
+    },
+    "10:00": {
+      "kar_cm": 25,
+      "ruzgar_kmh": 42,
+      "sicaklik_c": -7
+    },
+    "11:00": {
+      "kar_cm": 19,
+      "ruzgar_kmh": 34,
+      "sicaklik_c": -5
+    },
+    "12:00": {
+      "kar_cm": 19,
+      "ruzgar_kmh": 34,
+      "sicaklik_c": -5
+    },
+    "13:00": {
+      "kar_cm": 19,
+      "ruzgar_kmh": 34,
+      "sicaklik_c": -5
+    },
+    "14:00": {
+      "kar_cm": 19,
+      "ruzgar_kmh": 34,
+      "sicaklik_c": -5
+    },
+    "15:00": {
+      "kar_cm": 19,
+      "ruzgar_kmh": 34,
+      "sicaklik_c": -5
+    },
+    "16:00": {
+      "kar_cm": 19,
+      "ruzgar_kmh": 34,
+      "sicaklik_c": -5
+    },
+    "17:00": {
+      "kar_cm": 25,
+      "ruzgar_kmh": 42,
+      "sicaklik_c": -7
+    },
+    "18:00": {
+      "kar_cm": 25,
+      "ruzgar_kmh": 42,
+      "sicaklik_c": -7
+    },
+    "19:00": {
+      "kar_cm": 25,
+      "ruzgar_kmh": 42,
+      "sicaklik_c": -7
+    },
+    "20:00": {
+      "kar_cm": 25,
+      "ruzgar_kmh": 42,
+      "sicaklik_c": -7
+    },
+    "21:00": {
+      "kar_cm": 31,
+      "ruzgar_kmh": 50,
+      "sicaklik_c": -9
+    },
+    "22:00": {
+      "kar_cm": 31,
+      "ruzgar_kmh": 50,
+      "sicaklik_c": -9
+    },
+    "23:00": {
+      "kar_cm": 31,
+      "ruzgar_kmh": 50,
+      "sicaklik_c": -9
+    },
+    "default": {
+      "kar_cm": 25,
+      "ruzgar_kmh": 42,
+      "sicaklik_c": -7
+    }
+  },
+  "Ahlat": {
+    "00:00": {
+      "kar_cm": 26,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "01:00": {
+      "kar_cm": 26,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "02:00": {
+      "kar_cm": 26,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "03:00": {
+      "kar_cm": 26,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "04:00": {
+      "kar_cm": 26,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "05:00": {
+      "kar_cm": 26,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "06:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "07:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "08:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "09:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "10:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "11:00": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 27,
+      "sicaklik_c": -4
+    },
+    "12:00": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 27,
+      "sicaklik_c": -4
+    },
+    "13:00": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 27,
+      "sicaklik_c": -4
+    },
+    "14:00": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 27,
+      "sicaklik_c": -4
+    },
+    "15:00": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 27,
+      "sicaklik_c": -4
+    },
+    "16:00": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 27,
+      "sicaklik_c": -4
+    },
+    "17:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "18:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "19:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "20:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "21:00": {
+      "kar_cm": 26,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "22:00": {
+      "kar_cm": 26,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "23:00": {
+      "kar_cm": 26,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "default": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    }
+  },
+  "Adilcevaz": {
+    "00:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 38,
+      "sicaklik_c": -7
+    },
+    "01:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 38,
+      "sicaklik_c": -7
+    },
+    "02:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 38,
+      "sicaklik_c": -7
+    },
+    "03:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 38,
+      "sicaklik_c": -7
+    },
+    "04:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 38,
+      "sicaklik_c": -7
+    },
+    "05:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 38,
+      "sicaklik_c": -7
+    },
+    "06:00": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 30,
+      "sicaklik_c": -5
+    },
+    "07:00": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 30,
+      "sicaklik_c": -5
+    },
+    "08:00": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 30,
+      "sicaklik_c": -5
+    },
+    "09:00": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 30,
+      "sicaklik_c": -5
+    },
+    "10:00": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 30,
+      "sicaklik_c": -5
+    },
+    "11:00": {
+      "kar_cm": 12,
+      "ruzgar_kmh": 22,
+      "sicaklik_c": -3
+    },
+    "12:00": {
+      "kar_cm": 12,
+      "ruzgar_kmh": 22,
+      "sicaklik_c": -3
+    },
+    "13:00": {
+      "kar_cm": 12,
+      "ruzgar_kmh": 22,
+      "sicaklik_c": -3
+    },
+    "14:00": {
+      "kar_cm": 12,
+      "ruzgar_kmh": 22,
+      "sicaklik_c": -3
+    },
+    "15:00": {
+      "kar_cm": 12,
+      "ruzgar_kmh": 22,
+      "sicaklik_c": -3
+    },
+    "16:00": {
+      "kar_cm": 12,
+      "ruzgar_kmh": 22,
+      "sicaklik_c": -3
+    },
+    "17:00": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 30,
+      "sicaklik_c": -5
+    },
+    "18:00": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 30,
+      "sicaklik_c": -5
+    },
+    "19:00": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 30,
+      "sicaklik_c": -5
+    },
+    "20:00": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 30,
+      "sicaklik_c": -5
+    },
+    "21:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 38,
+      "sicaklik_c": -7
+    },
+    "22:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 38,
+      "sicaklik_c": -7
+    },
+    "23:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 38,
+      "sicaklik_c": -7
+    },
+    "default": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 30,
+      "sicaklik_c": -5
+    }
+  },
+  "Güroymak": {
+    "00:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -6
+    },
+    "01:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -6
+    },
+    "02:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -6
+    },
+    "03:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -6
+    },
+    "04:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -6
+    },
+    "05:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -6
+    },
+    "06:00": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -4
+    },
+    "07:00": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -4
+    },
+    "08:00": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -4
+    },
+    "09:00": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -4
+    },
+    "10:00": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -4
+    },
+    "11:00": {
+      "kar_cm": 8,
+      "ruzgar_kmh": 17,
+      "sicaklik_c": -2
+    },
+    "12:00": {
+      "kar_cm": 8,
+      "ruzgar_kmh": 17,
+      "sicaklik_c": -2
+    },
+    "13:00": {
+      "kar_cm": 8,
+      "ruzgar_kmh": 17,
+      "sicaklik_c": -2
+    },
+    "14:00": {
+      "kar_cm": 8,
+      "ruzgar_kmh": 17,
+      "sicaklik_c": -2
+    },
+    "15:00": {
+      "kar_cm": 8,
+      "ruzgar_kmh": 17,
+      "sicaklik_c": -2
+    },
+    "16:00": {
+      "kar_cm": 8,
+      "ruzgar_kmh": 17,
+      "sicaklik_c": -2
+    },
+    "17:00": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -4
+    },
+    "18:00": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -4
+    },
+    "19:00": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -4
+    },
+    "20:00": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -4
+    },
+    "21:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -6
+    },
+    "22:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -6
+    },
+    "23:00": {
+      "kar_cm": 20,
+      "ruzgar_kmh": 33,
+      "sicaklik_c": -6
+    },
+    "default": {
+      "kar_cm": 14,
+      "ruzgar_kmh": 25,
+      "sicaklik_c": -4
+    }
+  },
+  "Hizan": {
+    "00:00": {
+      "kar_cm": 36,
+      "ruzgar_kmh": 48,
+      "sicaklik_c": -10
+    },
+    "01:00": {
+      "kar_cm": 36,
+      "ruzgar_kmh": 48,
+      "sicaklik_c": -10
+    },
+    "02:00": {
+      "kar_cm": 36,
+      "ruzgar_kmh": 48,
+      "sicaklik_c": -10
+    },
+    "03:00": {
+      "kar_cm": 36,
+      "ruzgar_kmh": 48,
+      "sicaklik_c": -10
+    },
+    "04:00": {
+      "kar_cm": 36,
+      "ruzgar_kmh": 48,
+      "sicaklik_c": -10
+    },
+    "05:00": {
+      "kar_cm": 36,
+      "ruzgar_kmh": 48,
+      "sicaklik_c": -10
+    },
+    "06:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 40,
+      "sicaklik_c": -8
+    },
+    "07:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 40,
+      "sicaklik_c": -8
+    },
+    "08:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 40,
+      "sicaklik_c": -8
+    },
+    "09:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 40,
+      "sicaklik_c": -8
+    },
+    "10:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 40,
+      "sicaklik_c": -8
+    },
+    "11:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 32,
+      "sicaklik_c": -6
+    },
+    "12:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 32,
+      "sicaklik_c": -6
+    },
+    "13:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 32,
+      "sicaklik_c": -6
+    },
+    "14:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 32,
+      "sicaklik_c": -6
+    },
+    "15:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 32,
+      "sicaklik_c": -6
+    },
+    "16:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 32,
+      "sicaklik_c": -6
+    },
+    "17:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 40,
+      "sicaklik_c": -8
+    },
+    "18:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 40,
+      "sicaklik_c": -8
+    },
+    "19:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 40,
+      "sicaklik_c": -8
+    },
+    "20:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 40,
+      "sicaklik_c": -8
+    },
+    "21:00": {
+      "kar_cm": 36,
+      "ruzgar_kmh": 48,
+      "sicaklik_c": -10
+    },
+    "22:00": {
+      "kar_cm": 36,
+      "ruzgar_kmh": 48,
+      "sicaklik_c": -10
+    },
+    "23:00": {
+      "kar_cm": 36,
+      "ruzgar_kmh": 48,
+      "sicaklik_c": -10
+    },
+    "default": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 40,
+      "sicaklik_c": -8
+    }
+  },
+  "Mutki": {
+    "00:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "01:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "02:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "03:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "04:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "05:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "06:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "07:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "08:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "09:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "10:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "11:00": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 27,
+      "sicaklik_c": -4
+    },
+    "12:00": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 27,
+      "sicaklik_c": -4
+    },
+    "13:00": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 27,
+      "sicaklik_c": -4
+    },
+    "14:00": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 27,
+      "sicaklik_c": -4
+    },
+    "15:00": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 27,
+      "sicaklik_c": -4
+    },
+    "16:00": {
+      "kar_cm": 18,
+      "ruzgar_kmh": 27,
+      "sicaklik_c": -4
+    },
+    "17:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "18:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "19:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "20:00": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    },
+    "21:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "22:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "23:00": {
+      "kar_cm": 30,
+      "ruzgar_kmh": 43,
+      "sicaklik_c": -8
+    },
+    "default": {
+      "kar_cm": 24,
+      "ruzgar_kmh": 35,
+      "sicaklik_c": -6
+    }
+  },
+  "default": {
+    "kar_cm": 15,
+    "ruzgar_kmh": 30,
+    "sicaklik_c": -6
+  }
+}

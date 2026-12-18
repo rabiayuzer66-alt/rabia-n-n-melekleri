@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kış Rotası — Acil Müdahale & Harita Paneli</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-1: #fdf2f8;
+      --bg-2: #fce7f3;
+      --card: rgba(255, 255, 255, 0.88);
+      --accent: #be185d;
+      --accent-dark: #881337;
+      --soft-border: rgba(190, 24, 93, 0.2);
+      --text: #4a0e2b;
+      --muted: #834b65;
+      --acik: #15803d;
+      --acik-bg: #dcfce7;
+      --riskli: #b45309;
+      --riskli-bg: #fef3c7;
+      --kapali: #b91c1c;
+      --kapali-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      margin: 0;
+      padding: 22px;
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), #fbcfe8);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1240px; margin: 0 auto; display: grid; gap: 18px; }
+
+    header {
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      color: #fff;
+      padding: 20px 26px;
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(136, 19, 55, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    header h1 { margin: 0; font-size: 1.5rem; }
+    header p { margin: 4px 0 0; opacity: 0.92; font-size: 0.9rem; }
+
+    .badge-kritik {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--soft-border);
+      border-radius: 20px;
+      padding: 18px 22px;
+      box-shadow: 0 8px 22px rgba(190, 24, 93, 0.08);
+    }
+
+    h2 { margin: 0 0 12px; font-size: 1.12rem; color: var(--accent-dark); }
+
+    #harita {
+      height: 360px;
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--soft-border);
+      z-index: 1;
+    }
+
+    .slider-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    input[type="range"] { flex: 1; min-width: 200px; accent-color: var(--accent); cursor: pointer; }
+    .saat-pill {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .hava-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .hava-item {
+      background: #fff;
+      border: 1px solid var(--soft-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .hava-item strong { color: var(--accent-dark); display: block; margin-bottom: 4px; }
+    .hava-item span { font-size: 0.84rem; color: var(--muted); display: block; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 8px 7px; border-bottom: 1px solid var(--soft-border); }
+    th { color: var(--accent-dark); font-weight: 700; }
+
+    .durum-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      display: inline-block;
+      text-transform: uppercase;
+    }
+    .acik { background: var(--acik-bg); color: var(--acik); }
+    .riskli { background: var(--riskli-bg); color: var(--riskli); }
+    .kapali { background: var(--kapali-bg); color: var(--kapali); }
+
+    select, button {
+      border: 1px solid var(--soft-border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+    }
+    button.primary {
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 9px 16px;
+    }
+
+    .rota-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .rota-sonuc {
+      background: #fff;
+      border: 1px dashed var(--accent);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>❄️ Kış Rotası — Acil Müdahale & Harita Paneli</h1>
+        <p>15 Ocak 2027 • Canlı Harita, Saatlik Risk Motoru ve Hastane Rotası</p>
+      </div>
+      <div class="badge-kritik" id="kritikBanner">⏳ Kritik saat hesaplanıyor...</div>
+    </header>
+
+    <section class="card">
+      <h2>🤖 Karar Ajanı — Doğal Dil Acil Müdahale Asistanı (Modül 3)</h2>
+      <div style="display:grid;gap:10px;">
+        <textarea id="ajanSoru" rows="2" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--soft-border);font-size:14px;">Saat 10:00'da Taşlıyamaç'tan ambulans çıkarsa hangi hastaneye gider, hangi yoldan?</textarea>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button class="primary" onclick="ajanaSor()">🚀 Ajanı Çalıştır</button>
+          <button class="primary" style="background:#881337;" onclick="geceAjanSor()">🌙 02:00 Fırtına Sorusu</button>
+          <label style="font-size:13px;"><input type="checkbox" id="ajanHavaKesintisi" /> Hava verisi kesintisini simüle et</label>
+        </div>
+        <div class="rota-sonuc" id="ajanSonuc">Doğal dilde soru yazıp <b>Ajanı Çalıştır</b>'a tıkla! 💖</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🗺️ Canlı Yol Risk ve Rota Haritası</h2>
+      <div id="harita"></div>
+    </section>
+
+    <section class="card">
+      <h2>⏰ Saat Seçici</h2>
+      <div class="slider-row">
+        <input type="range" id="saatSlider" min="0" max="23" value="7" />
+        <div class="saat-pill" id="saatLabel">07:00</div>
+        <button class="primary" onclick="ozetKopyala()">📋 Özeti Kopyala</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🌨️ 7 İlçe Canlı Hava Durumu</h2>
+      <div class="hava-grid" id="havaGrid"></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>🛣️ Yol Riskleri ve Yetkili Müdahalesi</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Yol</th>
+                <th>Güzergâh</th>
+                <th>Bölge</th>
+                <th>Skor</th>
+                <th>Durum</th>
+                <th>Manuel</th>
+              </tr>
+            </thead>
+            <tbody id="yolTablo"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🚑 En Yakın Hastane Rotası</h2>
+        <div class="rota-form">
+          <select id="kaynakSelect">
+            <option value="K01">K01 Köyü</option>
+            <option value="K06" selected>K06 Köyü</option>
+            <option value="K09">K09 Köyü</option>
+            <option value="N1">Ara Kavşak N1</option>
+          </select>
+          <select id="aracSelect">
+            <option value="4x4" selected>4x4 Ambulans</option>
+            <option value="standart">Standart Araç</option>
+          </select>
+          <button class="primary" onclick="rotaBul()">Rotayı Bul</button>
+        </div>
+        <div class="rota-sonuc" id="rotaSonuc">Bir yerleşim ve araç tipi seçip <b>Rotayı Bul</b>'a tıkla! 💖</div>
+
+        <h2 style="margin-top:20px;">📈 24 Saatlik Kar & Rüzgâr Grafiği</h2>
+        <select id="grafikIlce" onchange="grafikYukle()" style="margin-bottom:8px;">
+          <option>Merkez</option>
+          <option>Tatvan</option>
+          <option>Ahlat</option>
+          <option>Adilcevaz</option>
+          <option>Hizan</option>
+          <option>Mutki</option>
+          <option>Güroymak</option>
+        </select>
+        <canvas id="havaChart" height="170"></canvas>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let sonOzet = null;
+    let chartObj = null;
+    let harita = null;
+    let yolKatmani = null;
+    let noktaKatmani = null;
+    let rotaCizgisi = null;
+
+    function haritaHazirla() {
+      harita = L.map('harita').setView([38.36, 42.10], 10);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(harita);
+      yolKatmani = L.layerGroup().addTo(harita);
+      noktaKatmani = L.layerGroup().addTo(harita);
+    }
+
+    function durumRengi(durum) {
+      if (durum === 'acik') return '#15803d';
+      if (durum === 'riskli') return '#be185d';
+      return '#b91c1c';
+    }
+
+    function haritayiCiz(data) {
+      if (!harita) haritaHazirla();
+      yolKatmani.clearLayers();
+      noktaKatmani.clearLayers();
+
+      data.yollar.forEach(y => {
+        if (y.koordinatlar && y.koordinatlar.length === 2) {
+          const line = L.polyline(y.koordinatlar, {
+            color: durumRengi(y.durum),
+            weight: y.durum === 'kapali' ? 5 : 4,
+            opacity: 0.85,
+            dashArray: y.durum === 'kapali' ? '8, 8' : null
+          }).bindPopup(`<b>${y.id}</b> (${y.nereden} → ${y.nereye})<br/>Durum: <b>${y.durum}</b> (Skor: ${y.puan})`);
+          line.addTo(yolKatmani);
+        }
+      });
+
+      data.yerlesimler.forEach(n => {
+        const marker = L.circleMarker([n.lat, n.lon], {
+          radius: n.hastane ? 9 : 6,
+          color: '#881337',
+          fillColor: n.hastane ? '#be185d' : '#fbcfe8',
+          fillOpacity: 0.95,
+          weight: 2
+        }).bindPopup(`<b>${n.ad}</b> (${n.ilce})${n.hastane ? '<br/>🏥 Hastane' : ''}`);
+        marker.addTo(noktaKatmani);
+      });
+    }
+
+    function formatSaat(val) {
+      return String(val).padStart(2, '0') + ':00';
+    }
+
+    async function veriYukle() {
+      const saat = document.getElementById('saatSlider').value;
+      document.getElementById('saatLabel').textContent = formatSaat(saat);
+
+      const res = await fetch(`/api/ozet?saat=${saat}`);
+      const data = await res.json();
+      sonOzet = data;
+      haritayiCiz(data);
+
+      document.getElementById('kritikBanner').textContent =
+        `⚠️ En kritik saat: ${data.en_kritik_saat} (${data.kritik_kapali_yol_sayisi} kapalı yol)`;
+
+      const havaGrid = document.getElementById('havaGrid');
+      havaGrid.innerHTML = data.ilceler.map(i => `
+        <div class="hava-item">
+          <strong>${i.ilce}</strong>
+          <span>❄️ Kar: ${i.kar_cm} cm</span>
+          <span>💨 Rüzgâr: ${i.ruzgar_kmh} km/s</span>
+          <span>🌡️ Sıcaklık: ${i.sicaklik_c} °C</span>
+        </div>
+      `).join('');
+
+      const tbody = document.getElementById('yolTablo');
+      tbody.innerHTML = data.yollar.map(y => `
+        <tr>
+          <td><strong>${y.id}</strong></td>
+          <td>${y.nereden} → ${y.nereye} (${y.uzunluk_km} km)</td>
+          <td>${y.hava_bolgesi}</td>
+          <td><strong>${y.puan}</strong></td>
+          <td><span class="durum-tag ${y.durum}">${y.durum}</span></td>
+          <td>
+            <select onchange="manuelDegistir('${y.id}', this.value)">
+              <option value="otomatik" ${!y.manuel_durum ? 'selected' : ''}>Otomatik</option>
+              <option value="riskli" ${y.manuel_durum === 'riskli' ? 'selected' : ''}>Elle Riskli</option>
+              <option value="kapali" ${y.manuel_durum === 'kapali' ? 'selected' : ''}>Elle Kapalı</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function manuelDegistir(yolId, durum) {
+      await fetch('/api/manuel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ yol_id: yolId, manuel_durum: durum })
+      });
+      await veriYukle();
+      await rotaBul();
+    }
+
+    async function rotaBul() {
+      const kaynak = document.getElementById('kaynakSelect').value;
+      const arac = document.getElementById('aracSelect').value;
+      const saat = document.getElementById('saatSlider').value;
+      const res = await fetch(`/api/rota?kaynak=${kaynak}&arac=${arac}&saat=${saat}`);
+      const r = await res.json();
+      const box = document.getElementById('rotaSonuc');
+
+      if (rotaCizgisi) {
+        harita.removeLayer(rotaCizgisi);
+        rotaCizgisi = null;
+      }
+
+      if (r.durum === 'OK') {
+        if (r.rota_noktalari && r.rota_noktalari.length > 1) {
+          rotaCizgisi = L.polyline(r.rota_noktalari, {
+            color: '#881337',
+            weight: 7,
+            opacity: 0.95
+          }).addTo(harita);
+          harita.fitBounds(rotaCizgisi.getBounds(), { padding: [25, 25] });
+        }
+        box.innerHTML = `
+          ✅ <strong>En yakın hastane:</strong> ${r.en_yakin_hastane}<br/>
+          📏 <strong>Toplam maliyet:</strong> ${r.toplam_maliyet}<br/>
+          🛣️ <strong>Yollar:</strong> ${r.yollar.join(' → ')}<br/>
+          📍 <strong>Duraklar:</strong> ${r.rota.join(' → ')}
+        `;
+      } else {
+        box.innerHTML = `🚫 <strong>Sonuç: ULAŞILAMAZ</strong> — Seçilen araç ve saatte açık/uygun rota yok.`;
+      }
+    }
+
+    async function grafikYukle() {
+      const ilce = document.getElementById('grafikIlce').value;
+      const res = await fetch(`/api/grafik?ilce=${encodeURIComponent(ilce)}`);
+      const g = await res.json();
+      const ctx = document.getElementById('havaChart').getContext('2d');
+      if (chartObj) chartObj.destroy();
+      chartObj = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: g.saatler,
+          datasets: [
+            { label: 'Kar (cm)', data: g.kar_cm, borderColor: '#be185d', backgroundColor: 'rgba(190,24,93,0.15)', tension: 0.35, fill: true },
+            { label: 'Rüzgâr (km/s)', data: g.ruzgar_kmh, borderColor: '#881337', tension: 0.35 }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+    }
+
+    function ozetKopyala() {
+      if (!sonOzet) return;
+      const kapali = sonOzet.yollar.filter(y => y.durum === 'kapali').map(y => y.id);
+      const metin = `Kış Rotası Özeti (${sonOzet.saat})\nKritik Saat: ${sonOzet.en_kritik_saat}\nKapalı Yollar: ${kapali.length ? kapali.join(', ') : 'Yok'}`;
+      navigator.clipboard.writeText(metin);
+      alert('Özet panoya kopyalandı! 📋💖');
+    }
+
+    async function ajanaSor() {
+      const soru = document.getElementById('ajanSoru').value;
+      const simulate_weather_outage = document.getElementById('ajanHavaKesintisi').checked;
+      const box = document.getElementById('ajanSonuc');
+      box.innerHTML = '⏳ Ajan çekirdek motoru çağırıyor...';
+      try {
+        const res = await fetch('/api/ajan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ soru, simulate_weather_outage })
+        });
+        const d = await res.json();
+        const gerekceHtml = (d.gerekce || []).map(g => `<li>${g}</li>`).join('');
+        box.innerHTML = `
+          <div><b>💬 Cevap:</b> ${d.cevap || d.hata}</div>
+          <div style="margin-top:6px;"><b>🛣️ Rota:</b> ${(d.rota || []).join(' → ') || 'Yok'} &nbsp;|&nbsp; <b>🌦️ Hava verisi:</b> ${d.hava_verisi || '-'}</div>
+          <div style="margin-top:6px;"><b>📋 Gerekçe:</b><ul style="margin:4px 0 0 18px;">${gerekceHtml}</ul></div>
+        `;
+      } catch (e) {
+        box.innerHTML = '⚠️ Ajan servisine bağlanılamadı: ' + e;
+      }
+    }
+
+    function geceAjanSor() {
+      document.getElementById('ajanSoru').value = "Saat 02:00'de Taşlıyamaç'tan ambulans çıkarsa hangi hastaneye gider, hangi yoldan?";
+      ajanaSor();
+    }
+
+    document.getElementById('saatSlider').addEventListener('input', veriYukle);
+    haritaHazirla();
+    veriYukle();
+    grafikYukle();
+  </script>
+</body>
+</html>
